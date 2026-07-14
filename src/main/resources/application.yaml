@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: '@project.artifactId@'
+  data:
+    mongodb:
+      port: 27017
+      auto-index-creation: true
+  mongodb:
+    embed:
+      version: 4.0.2
+
+logging:
+  level:
+    org.abnamro: INFO
+  file:
+    name: target/log/recipe-management-service.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
